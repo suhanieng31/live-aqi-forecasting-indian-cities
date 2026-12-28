@@ -1,0 +1,7 @@
+city,forecast_date,yesterday_pm25,forecast_pm25,forecast_category,change_pm25
+Delhi,2026-12-24,306.1,275.8,Severe,-30.30000000000001
+Kolkata,2026-12-24,164.5,153.7,Very Poor,-10.800000000000011
+Lucknow,2026-12-24,176.9,151.4,Very Poor,-25.5
+Mumbai,2026-12-24,64.8,67.3,Moderately Polluted,2.5
+Chennai,2026-12-24,50.3,54.2,Satisfactory,3.9000000000000057
+Bengaluru,2026-12-24,33.7,35.2,Satisfactory,1.5

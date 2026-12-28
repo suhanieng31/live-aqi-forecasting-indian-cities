@@ -1,0 +1,59 @@
+-- AirLens India DAX measures
+-- Create each measure with Home > New measure. Keep the table names exactly as imported.
+
+Median PM2.5 =
+MEDIAN ( fact_daily_air_quality[pm25] )
+
+Average PM2.5 =
+AVERAGE ( fact_daily_air_quality[pm25] )
+
+P90 PM2.5 =
+PERCENTILE.INC ( fact_daily_air_quality[pm25], 0.90 )
+
+Poor or Worse Days =
+SUM ( fact_daily_air_quality[is_poor_or_worse] )
+
+Total Days =
+COUNTROWS ( fact_daily_air_quality )
+
+Poor or Worse % =
+DIVIDE ( [Poor or Worse Days], [Total Days] )
+
+Winter Median PM2.5 =
+CALCULATE ( [Median PM2.5], fact_daily_air_quality[is_winter] = 1 )
+
+Monsoon Median PM2.5 =
+CALCULATE (
+    [Median PM2.5],
+    fact_daily_air_quality[season] = "Monsoon (Jul-Sep)"
+)
+
+Winter vs Monsoon Ratio =
+DIVIDE ( [Winter Median PM2.5], [Monsoon Median PM2.5] )
+
+Highest Median City =
+VAR CityTable =
+    ADDCOLUMNS (
+        VALUES ( fact_daily_air_quality[city] ),
+        "CityMedian", CALCULATE ( [Median PM2.5] )
+    )
+RETURN
+    MAXX ( TOPN ( 1, CityTable, [CityMedian], DESC ), fact_daily_air_quality[city] )
+
+Ridge MAE =
+AVERAGE ( fact_model_predictions[ridge_abs_error] )
+
+Persistence MAE =
+AVERAGE ( fact_model_predictions[persistence_abs_error] )
+
+Random Forest MAE =
+AVERAGE ( fact_model_predictions[random_forest_abs_error] )
+
+MAE Improvement vs Persistence % =
+DIVIDE ( [Persistence MAE] - [Ridge MAE], [Persistence MAE] )
+
+Forecast PM2.5 =
+AVERAGE ( live_forecast[forecast_pm25] )
+
+Forecast Change =
+AVERAGE ( live_forecast[change_pm25] )

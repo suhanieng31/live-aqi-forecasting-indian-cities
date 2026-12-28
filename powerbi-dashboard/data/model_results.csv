@@ -1,0 +1,4 @@
+model,mae,rmse,r2,category_accuracy_pct
+Ridge,9.58,15.11,0.86,75.04
+Random Forest,9.61,15.67,0.85,74.58
+Persistence,9.93,16.17,0.84,74.35

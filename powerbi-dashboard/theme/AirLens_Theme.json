@@ -1,0 +1,143 @@
+{
+  "name": "AirLens India",
+  "dataColors": [
+    "#0F766E",
+    "#F59E0B",
+    "#E4572E",
+    "#2563EB",
+    "#7C3AED",
+    "#16A34A",
+    "#64748B",
+    "#DB2777"
+  ],
+  "background": "#F6F8F7",
+  "foreground": "#12312E",
+  "tableAccent": "#0F766E",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "fontFamily": [
+          {
+            "fontFamily": "Segoe UI"
+          }
+        ],
+        "fontSize": [
+          {
+            "fontSize": 11
+          }
+        ]
+      }
+    },
+    "card": {
+      "*": {
+        "labels": [
+          {
+            "color": {
+              "solid": {
+                "color": "#12312E"
+              }
+            },
+            "fontSize": 24,
+            "bold": true
+          }
+        ],
+        "categoryLabels": [
+          {
+            "color": {
+              "solid": {
+                "color": "#5B6B68"
+              }
+            },
+            "fontSize": 10
+          }
+        ]
+      }
+    },
+    "slicer": {
+      "*": {
+        "header": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#12312E"
+              }
+            },
+            "bold": true
+          }
+        ],
+        "items": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#12312E"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "lineChart": {
+      "*": {
+        "legend": [
+          {
+            "show": true,
+            "position": "Top"
+          }
+        ],
+        "categoryAxis": [
+          {
+            "show": true
+          }
+        ],
+        "valueAxis": [
+          {
+            "show": true,
+            "gridlineShow": true
+          }
+        ]
+      }
+    },
+    "barChart": {
+      "*": {
+        "legend": [
+          {
+            "show": true,
+            "position": "Top"
+          }
+        ],
+        "categoryAxis": [
+          {
+            "show": true
+          }
+        ],
+        "valueAxis": [
+          {
+            "show": true,
+            "gridlineShow": true
+          }
+        ]
+      }
+    },
+    "columnChart": {
+      "*": {
+        "legend": [
+          {
+            "show": true,
+            "position": "Top"
+          }
+        ],
+        "categoryAxis": [
+          {
+            "show": true
+          }
+        ],
+        "valueAxis": [
+          {
+            "show": true,
+            "gridlineShow": true
+          }
+        ]
+      }
+    }
+  }
+}

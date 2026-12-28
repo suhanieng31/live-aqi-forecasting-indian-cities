@@ -4,6 +4,9 @@ Next-day PM2.5 forecasting for **Delhi, Lucknow, Kolkata, Mumbai, Bengaluru and 
 
 > The air-quality data is CAMS modelled grid data, not CPCB station readings. The category shown is therefore a PM2.5-based estimate, not official CPCB AQI.
 
+
+![AirLens India Power BI Dashboard Preview](assets/powerbi-dashboard-preview.svg)
+
 ## Project Overview
 
 This project answers a practical question:

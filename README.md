@@ -1,106 +1,63 @@
 # Live AQI Forecasting for Indian Cities
 
-Next-day PM2.5 forecasting for **Delhi, Lucknow, Kolkata, Mumbai, Bengaluru and Chennai**, using live air-quality and weather data from the Open-Meteo APIs.
+I built this project to answer one question: **can I estimate tomorrow's PM2.5 level using only data available today?**
 
-> The air-quality data is CAMS modelled grid data, not CPCB station readings. The category shown is therefore a PM2.5-based estimate, not official CPCB AQI.
+The notebook collects live air-quality and weather data for Delhi, Lucknow, Kolkata, Mumbai, Bengaluru and Chennai from Open-Meteo. The air-quality values come from CAMS modelled grid data, so they are not the same as readings from a CPCB station. For the same reason, the category in this project is a PM2.5-based estimate, not the official multi-pollutant AQI.
 
+![AirLens India dashboard overview](assets/01-executive-overview.svg)
 
-![AirLens India Executive Overview Dashboard](assets/01-executive-overview.svg)
+## What I did
 
-## Project Overview
+- Downloaded hourly air-quality and weather data from January 2024.
+- Checked missing values and duplicate city-time records.
+- Converted the hourly data into daily averages. A day was used only when at least 18 hourly PM2.5 values were available.
+- Created previous-day, 2-day, 3-day and 7-day lag features.
+- Added rolling averages, previous-day weather, pollutant values and seasonal features.
+- Split the data by date instead of shuffling it, because this is a forecasting problem.
+- Compared a persistence baseline, Ridge Regression and Random Forest.
 
-This project answers a practical question:
+## Result
 
-**Can we forecast tomorrow's PM2.5 level using only information available up to today?**
+Ridge Regression worked best on the test data:
 
-The notebook fetches live data, converts hourly records into daily data, creates leakage-safe features, compares forecasting models using a time-based test split, and generates a live forecast for tomorrow.
+- MAE: **9.58 µg/m³**
+- RMSE: **15.11 µg/m³**
+- R²: **0.86**
+- PM2.5 category accuracy: **75.04%**
 
-## Key Results
+Delhi was the most difficult city to forecast. Its median PM2.5 was 68.4 µg/m³, and 30.5% of its days were Poor or worse. Bengaluru and Chennai were much cleaner in this dataset.
 
-- **156,672 hourly records** analysed
-- **6,528 daily city records** created
-- **19 leakage-safe features** engineered
-- Best model: **Ridge Regression**
-- **MAE:** 9.58 µg/m³
-- **RMSE:** 15.11 µg/m³
-- **R²:** 0.86
-- **Category accuracy:** 75.04%
+Season also made a big difference. The overall January median was around 71.6 µg/m³, while August was around 19.6 µg/m³.
 
-Ridge performed better than Random Forest and the persistence baseline, where tomorrow is assumed to be the same as today.
+## Power BI dashboard
 
-## Important Insights
-
-- Delhi had the highest median PM2.5 at **68.4 µg/m³**.
-- Delhi had **30.5% Poor-or-worse days**.
-- Bengaluru and Chennai had no Poor-or-worse days in the analysed dataset.
-- January median PM2.5 was about **71.6 µg/m³**, compared with about **19.6 µg/m³** in August.
-- Winter is the highest-risk season, especially for Delhi, Lucknow and Kolkata.
-- Delhi is the hardest city to forecast because pollution can spike sharply.
-
-## Methodology
-
-1. Fetch hourly air-quality and weather data from Open-Meteo.
-2. Check missing values and duplicate city-time records.
-3. Convert hourly data to daily data.
-4. Require at least 18 hourly PM2.5 readings for a valid daily average.
-5. Create lag features for 1, 2, 3 and 7 days.
-6. Create 3-day and 7-day rolling averages using only previous days.
-7. Add previous-day weather and pollutant features.
-8. Add month, day-of-week and winter indicators.
-9. Use a chronological train-test split to avoid future-data leakage.
-10. Compare Persistence, Ridge Regression and Random Forest.
-11. Retrain the best model on all available data and forecast tomorrow.
-
-## Tools Used
-
-- **Python**
-- pandas
-- NumPy
-- scikit-learn
-- Matplotlib
-- Requests
-- Jupyter Notebook
-- **Power BI** dashboard pack
-
-## Power BI Dashboard
-
-The `powerbi-dashboard` folder contains a clean three-page dashboard pack:
+I prepared a three-page Power BI dashboard pack called **AirLens India**:
 
 1. Executive Overview
 2. City & Season Deep Dive
 3. Forecast & Model Performance
 
-It includes Power BI-ready CSV tables, DAX measures, a custom theme and a step-by-step build guide.
+The repository contains the dashboard data, DAX measures, theme and build guide in the `powerbi-dashboard` folder.
 
-### Dashboard Page 2 — City & Season Deep Dive
+![City and season dashboard](assets/02-city-season-deep-dive.svg)
 
-![City and Season Deep Dive Dashboard](assets/02-city-season-deep-dive.svg)
+![Forecast and model performance dashboard](assets/03-forecast-model-performance.svg)
 
-### Dashboard Page 3 — Forecast & Model Performance
-
-![Forecast and Model Performance Dashboard](assets/03-forecast-model-performance.svg)
-
-## How to Run
-
-Install the required packages:
+## Run the notebook
 
 ```bash
 pip install pandas numpy matplotlib requests scikit-learn
 ```
 
-Then open `live_aqi_forecasting.ipynb` in Jupyter Notebook or Anaconda Navigator and run all cells from top to bottom.
-
-An internet connection is required because the notebook fetches live data.
+Open `live_aqi_forecasting.ipynb` in Jupyter Notebook or Anaconda Navigator and run the cells from top to bottom. Internet access is needed because the notebook fetches live data.
 
 ## Limitations
 
-- CAMS is modelled grid data, so local station-level spikes can be missed.
-- One coordinate is used for each city, while pollution can vary within a city.
-- The model uses previous-day weather. Forecast weather for the target day could improve accuracy.
-- Sudden events such as fog, firecrackers and crop burning remain difficult to predict.
+- CAMS gives modelled grid values, so a local pollution spike near one road or factory may not appear.
+- I used one coordinate for each city, but pollution can change a lot within the same city.
+- The model uses previous-day weather. Adding a proper weather forecast may improve it.
+- Events such as fog, firecrackers and crop burning can still cause sudden changes that are hard to predict.
 
-## Author
+## What I would improve next
 
-**Suhani Patel**  
-Aspiring Data Scientist  
-[GitHub](https://github.com/suhanieng31) · [LinkedIn](https://www.linkedin.com/in/suhani-patel-9a82a7295)
+I would like to compare this data with CPCB or OpenAQ station readings and then test whether forecast weather improves the Delhi predictions.

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+<rect width="1200" height="675" fill="#F6F8F7"/>
+<text x="48" y="58" font-family="Arial" font-size="34" font-weight="700" fill="#12312E">Forecast &amp; Model Performance</text>
+<text x="48" y="88" font-family="Arial" font-size="16" fill="#5B6B68">Ridge wins overall, but Delhi spikes remain the hardest problem</text>
+<rect x="48" y="115" width="254" height="100" rx="14" fill="white" stroke="#DDE7E3"/>
+<text x="68" y="145" font-family="Arial" font-size="12" fill="#5B6B68">BEST MODEL</text>
+<text x="68" y="185" font-family="Arial" font-size="30" font-weight="700" fill="#12312E">Ridge</text>
+<text x="68" y="205" font-family="Arial" font-size="13" fill="#5B6B68">MAE 9.58 µg/m³</text>
+<rect x="326" y="115" width="254" height="100" rx="14" fill="white" stroke="#DDE7E3"/>
+<text x="346" y="145" font-family="Arial" font-size="12" fill="#5B6B68">CATEGORY ACCURACY</text>
+<text x="346" y="185" font-family="Arial" font-size="30" font-weight="700" fill="#12312E">75.0%</text>
+<text x="346" y="205" font-family="Arial" font-size="13" fill="#5B6B68">test period</text>
+<rect x="604" y="115" width="254" height="100" rx="14" fill="white" stroke="#DDE7E3"/>
+<text x="624" y="145" font-family="Arial" font-size="12" fill="#5B6B68">VS PERSISTENCE</text>
+<text x="624" y="185" font-family="Arial" font-size="30" font-weight="700" fill="#12312E">+3.5%</text>
+<text x="624" y="205" font-family="Arial" font-size="13" fill="#5B6B68">lower MAE</text>
+<rect x="882" y="115" width="254" height="100" rx="14" fill="white" stroke="#DDE7E3"/>
+<text x="902" y="145" font-family="Arial" font-size="12" fill="#5B6B68">HARDEST CITY</text>
+<text x="902" y="185" font-family="Arial" font-size="30" font-weight="700" fill="#12312E">Delhi</text>
+<text x="902" y="205" font-family="Arial" font-size="13" fill="#5B6B68">sharp winter spikes</text>
+<rect x="48" y="240" width="360" height="190" rx="14" fill="white" stroke="#DDE7E3"/>
+<text x="72" y="275" font-family="Arial" font-size="18" font-weight="700" fill="#12312E">Model MAE — lower is better</text>
+<text x="72" y="322" font-family="Arial" font-size="13" fill="#12312E">Ridge</text>
+<rect x="185" y="305" width="153" height="20" rx="5" fill="#0F766E"/><text x="348" y="321" font-family="Arial" font-size="13">9.58</text>
+<text x="72" y="364" font-family="Arial" font-size="13" fill="#12312E">Random Forest</text>
+<rect x="185" y="347" width="154" height="20" rx="5" fill="#94A3B8"/><text x="349" y="363" font-family="Arial" font-size="13">9.61</text>
+<text x="72" y="406" font-family="Arial" font-size="13" fill="#12312E">Persistence</text>
+<rect x="185" y="389" width="159" height="20" rx="5" fill="#94A3B8"/><text x="354" y="405" font-family="Arial" font-size="13">9.93</text>
+<rect x="432" y="240" width="720" height="190" rx="14" fill="white" stroke="#DDE7E3"/>
+<text x="456" y="275" font-family="Arial" font-size="18" font-weight="700" fill="#12312E">Delhi — actual vs Ridge predicted (weekly average)</text>
+<polyline points="470.0,329.1 490.6,331.4 511.3,360.7 531.9,336.0 552.6,337.1 573.2,352.7 593.9,362.0 614.5,357.6 635.2,328.5 655.8,384.2 676.5,378.3 697.1,377.8 717.7,367.5 738.4,369.8 759.0,352.5 779.7,373.8 800.3,372.1 821.0,373.7 841.6,373.6 862.3,365.9 882.9,360.0 903.5,362.7 924.2,356.4 944.8,366.5 965.5,336.1 986.1,331.3 1006.8,343.0 1027.4,331.2 1048.1,312.0 1068.7,365.2 1089.4,346.2 1110.0,300.0" fill="none" stroke="#E4572E" stroke-width="3"/>
+<polyline points="470.0,342.0 490.6,335.9 511.3,361.8 531.9,345.5 552.6,344.4 573.2,352.4 593.9,362.3 614.5,369.5 635.2,334.8 655.8,376.9 676.5,378.2 697.1,379.6 717.7,371.4 738.4,369.7 759.0,360.3 779.7,369.9 800.3,372.3 821.0,375.9 841.6,369.7 862.3,370.0 882.9,358.6 903.5,361.0 924.2,355.6 944.8,365.1 965.5,341.9 986.1,333.4 1006.8,344.4 1027.4,334.3 1048.1,318.6 1068.7,353.3 1089.4,348.9 1110.0,306.1" fill="none" stroke="#0F766E" stroke-width="3"/>
+<rect x="900" y="258" width="24" height="4" fill="#E4572E"/><text x="930" y="264" font-family="Arial" font-size="12">Actual</text>
+<rect x="995" y="258" width="24" height="4" fill="#0F766E"/><text x="1025" y="264" font-family="Arial" font-size="12">Ridge</text>
+<rect x="48" y="455" width="500" height="175" rx="14" fill="white" stroke="#DDE7E3"/>
+<text x="72" y="488" font-family="Arial" font-size="18" font-weight="700" fill="#12312E">City-wise Ridge MAE</text>
+<text x="72" y="517" font-family="Arial" font-size="12" fill="#12312E">Bengaluru</text>
+<rect x="175" y="505" width="58" height="13" rx="4" fill="#0F766E"/><text x="243" y="517" font-family="Arial" font-size="12">3.9</text>
+<text x="72" y="537" font-family="Arial" font-size="12" fill="#12312E">Chennai</text>
+<rect x="175" y="525" width="72" height="13" rx="4" fill="#0F766E"/><text x="257" y="537" font-family="Arial" font-size="12">4.8</text>
+<text x="72" y="557" font-family="Arial" font-size="12" fill="#12312E">Mumbai</text>
+<rect x="175" y="545" width="82" height="13" rx="4" fill="#0F766E"/><text x="267" y="557" font-family="Arial" font-size="12">5.5</text>
+<text x="72" y="577" font-family="Arial" font-size="12" fill="#12312E">Kolkata</text>
+<rect x="175" y="565" width="168" height="13" rx="4" fill="#0F766E"/><text x="353" y="577" font-family="Arial" font-size="12">11.2</text>
+<text x="72" y="597" font-family="Arial" font-size="12" fill="#12312E">Lucknow</text>
+<rect x="175" y="585" width="200" height="13" rx="4" fill="#0F766E"/><text x="385" y="597" font-family="Arial" font-size="12">13.4</text>
+<text x="72" y="617" font-family="Arial" font-size="12" fill="#12312E">Delhi</text>
+<rect x="175" y="605" width="281" height="13" rx="4" fill="#0F766E"/><text x="466" y="617" font-family="Arial" font-size="12">18.7</text>
+<rect x="572" y="455" width="580" height="175" rx="14" fill="white" stroke="#DDE7E3"/>
+<text x="596" y="488" font-family="Arial" font-size="18" font-weight="700" fill="#12312E">Live forecast — 24 Dec 2026</text>
+<text x="596" y="512" font-family="Arial" font-size="13" fill="#12312E">Delhi</text>
+<text x="735" y="512" font-family="Arial" font-size="13" fill="#5B6B68">306.1 → 275.8</text>
+<text x="910" y="512" font-family="Arial" font-size="13" font-weight="700" fill="#6A1B1B">Severe</text>
+<text x="596" y="532" font-family="Arial" font-size="13" fill="#12312E">Kolkata</text>
+<text x="735" y="532" font-family="Arial" font-size="13" fill="#5B6B68">164.5 → 153.7</text>
+<text x="910" y="532" font-family="Arial" font-size="13" font-weight="700" fill="#E53935">Very Poor</text>
+<text x="596" y="552" font-family="Arial" font-size="13" fill="#12312E">Lucknow</text>
+<text x="735" y="552" font-family="Arial" font-size="13" fill="#5B6B68">176.9 → 151.4</text>
+<text x="910" y="552" font-family="Arial" font-size="13" font-weight="700" fill="#E53935">Very Poor</text>
+<text x="596" y="572" font-family="Arial" font-size="13" fill="#12312E">Mumbai</text>
+<text x="735" y="572" font-family="Arial" font-size="13" fill="#5B6B68">64.8 → 67.3</text>
+<text x="910" y="572" font-family="Arial" font-size="13" font-weight="700" fill="#B58900">Moderately Polluted</text>
+<text x="596" y="592" font-family="Arial" font-size="13" fill="#12312E">Chennai</text>
+<text x="735" y="592" font-family="Arial" font-size="13" fill="#5B6B68">50.3 → 54.2</text>
+<text x="910" y="592" font-family="Arial" font-size="13" font-weight="700" fill="#558B2F">Satisfactory</text>
+<text x="596" y="612" font-family="Arial" font-size="13" fill="#12312E">Bengaluru</text>
+<text x="735" y="612" font-family="Arial" font-size="13" fill="#5B6B68">33.7 → 35.2</text>
+<text x="910" y="612" font-family="Arial" font-size="13" font-weight="700" fill="#558B2F">Satisfactory</text>
+</svg>

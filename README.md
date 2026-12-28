@@ -5,7 +5,7 @@ Next-day PM2.5 forecasting for **Delhi, Lucknow, Kolkata, Mumbai, Bengaluru and 
 > The air-quality data is CAMS modelled grid data, not CPCB station readings. The category shown is therefore a PM2.5-based estimate, not official CPCB AQI.
 
 
-![AirLens India Power BI Dashboard Preview](assets/powerbi-dashboard-preview.svg)
+![AirLens India Executive Overview Dashboard](assets/01-executive-overview.svg)
 
 ## Project Overview
 
@@ -71,6 +71,14 @@ The `powerbi-dashboard` folder contains a clean three-page dashboard pack:
 3. Forecast & Model Performance
 
 It includes Power BI-ready CSV tables, DAX measures, a custom theme and a step-by-step build guide.
+
+### Dashboard Page 2 — City & Season Deep Dive
+
+![City and Season Deep Dive Dashboard](assets/02-city-season-deep-dive.svg)
+
+### Dashboard Page 3 — Forecast & Model Performance
+
+![Forecast and Model Performance Dashboard](assets/03-forecast-model-performance.svg)
 
 ## How to Run
 

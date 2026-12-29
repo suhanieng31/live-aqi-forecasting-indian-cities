@@ -31,6 +31,8 @@ Season also made a big difference. The overall January median was around 71.6 µ
 
 ## Power BI dashboard
 
+**Download the Power BI dashboard:** [AirLens-India-PowerBI-Dashboard.pbix](powerbi-dashboard/AirLens-India-PowerBI-Dashboard.pbix)
+
 I prepared a three-page Power BI dashboard pack called **AirLens India**:
 
 1. Executive Overview
